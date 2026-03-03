@@ -16,7 +16,7 @@
     activeTab: 'readme',
     activeInstallTab: 'forge',
     sortBy: 'relevance',
-    theme: localStorage.getItem('forge-theme') || 'dark',
+    theme: localStorage.getItem('forge-theme') || 'light',
 
   };
 
