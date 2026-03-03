@@ -1,5 +1,5 @@
 (function () {
-  const theme = localStorage.getItem('forge-theme') || 'dark';
+  const theme = localStorage.getItem('forge-theme') || 'light';
   const color = theme === 'dark' ? '#0f0e0d' : '#f8f7f4';
 
   const meta = document.createElement('meta');
