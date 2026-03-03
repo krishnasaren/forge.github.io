@@ -1,0 +1,18 @@
+[
+    {
+        "username": "krish",
+        "name": "Krishna Saren",
+        "email": "krishnasaren519@gmail.com",
+        "password_hash": "$argon2id$v=19$m=65536,t=4,p=1$TnBLWGlXWk8yQ1ZFRXk1dw$TojLYsCF+/IKNSD0nQTmWIYeQfe2aaThQbM+ajXHHqk",
+        "bio": "",
+        "website": "",
+        "github": "",
+        "avatar": "KR",
+        "role": "admin",
+        "joined": "2026-03-03",
+        "joined_ts": 1772507145,
+        "packages": [
+            "dick"
+        ]
+    }
+]

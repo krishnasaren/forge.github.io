@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Forge — The modern package registry. Discover, install, and publish packages.">
+  <script src="js/meta.js"></script>
+  <title>Forge — Modern Package Registry</title>
+
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f5a623'/><text x='16' y='22' text-anchor='middle' font-size='16' font-family='monospace' font-weight='bold' fill='%23000'>F</text></svg>">
+</head>
+<body>
+
+  <!--overlay-->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ══════════════════════════════════
+       HEADER
+       ══════════════════════════════════ -->
+  <header class="header">
+
+    <!-- Brand -->
+    <div class="header-brand">
+      <button class="mobile-sidebar-toggle" id="mobile-sidebar-toggle">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="0" y="2.5" width="16" height="1.5" rx=".75" fill="currentColor"/>
+          <rect x="0" y="7.25" width="16" height="1.5" rx=".75" fill="currentColor"/>
+          <rect x="0" y="12" width="16" height="1.5" rx=".75" fill="currentColor"/>
+        </svg>
+      </button>
+      <a href="#home" onclick="navigate('#home')" style="display:flex;align-items:center;gap:10px">
+        <div class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 3l10 5-10 5V3z" fill="#000"/>
+          </svg>
+        </div>
+        <span class="brand-name">Forge</span>
+        <span class="brand-version">v3.1</span>
+      </a>
+    </div>
+
+    <!-- Search -->
+    <div class="header-search">
+      <div class="search-icon-wrap">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M9.5 9.5l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <input type="search" id="header-search" placeholder="Search packages, keywords, maintainers..." autocomplete="off">
+      <div class="search-kbd">
+        <span class="kbd">⌘</span>
+        <span class="kbd">K</span>
+      </div>
+    </div>
+
+
+    <!-- Nav -->
+    <div class="header-nav">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark theme">
+        <!-- Moon (shown in light mode) -->
+        <span class="moon-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M13.5 10.5A6 6 0 1 1 5.5 2.5a5 5 0 0 0 8 8z" fill="currentColor"/>
+          </svg>
+        </span>
+        <!-- Sun (shown in dark mode) -->
+        <span class="sun-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M11.54 4.46l-1.41 1.41M4.95 11.54l-1.41 1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- Actions -->
+    <div class="header-actions" id="header-actions">
+      <!-- Rendered by auth.js -->
+
+      <button class="btn-header btn-header-ghost" onclick="Forge && Forge.openSignIn()">Sign In</button>
+      <button class="btn-header btn-header-primary" onclick="Forge && Forge.openRegister()">Create Account</button>
+    </div>
+
+  </header>
+
+  <!-- ══════════════════════════════════
+       APP BODY
+       ══════════════════════════════════ -->
+  <div class="app">
+
+    <!-- ══════════
+         SIDEBAR
+         ══════════ -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-auth" id="sidebar-auth">
+        <button class="btn-header btn-header-ghost" onclick="Forge && Forge.openSignIn()">Sign In</button>
+        <button class="btn-header btn-header-primary" onclick="Forge && Forge.openRegister()">Create Account</button>
+     </div>
+      <!-- Nav Items -->
+      <div id="sidebar-nav"></div>
+
+      <!-- Forge CLI install widget -->
+      <div style="margin-top:auto;padding:0 16px 20px">
+        <div id="sidebar-install-box" class="sidebar-install"></div>
+      </div>
+    </aside>
+
+    <!-- ══════════
+         MAIN
+         ══════════ -->
+    <main class="main" id="main-content">
+      <!-- Loading state -->
+      <div style="display:flex;align-items:center;justify-content:center;height:80vh;color:var(--text-3);font-family:var(--font-mono);font-size:0.875rem;flex-direction:column;gap:12px">
+        <div style="width:20px;height:20px;border:2px solid var(--border-hi);border-top-color:var(--amber);border-radius:50%;animation:spin 0.7s linear infinite"></div>
+        <span>Loading registry…</span>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Spin animation for loading -->
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+
+  <!-- Data + App -->
+  <script src="js/packages.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+
+</body>
+</html>

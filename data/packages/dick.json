@@ -1,0 +1,45 @@
+{
+    "name": "dick",
+    "owner": "krish",
+    "description": "A powerfull computing",
+    "category": "data",
+    "keywords": [
+        "dick",
+        "http",
+        "client"
+    ],
+    "license": "MIT",
+    "homepage": "https://dick.dev",
+    "repository": "https://github.com/ks/dick",
+    "private": false,
+    "created": "2026-03-03",
+    "created_ts": 1772507896,
+    "downloads": 0,
+    "stars": 0,
+    "maintainers": [
+        "krish"
+    ],
+    "versions": [
+        {
+            "version": "1.0.0",
+            "date": "2026-03-03",
+            "date_ts": 1772507896,
+            "published_by": "krish",
+            "changelog": "Initial releases",
+            "tag": "latest"
+        }
+    ],
+    "readme": "# dick\n\n\ud83d\ude80 **dick** is a minimal Python package with a **C extension** for high-performance native code.\n\nIt demonstrates how to build and distribute a Python package that compiles C code into a platform-specific binary (`.pyd` on Windows).\n\n---\n\n## \u2728 Features\n\n- \u2705 Native C extension for fast execution\n- \u2705 Python-friendly API\n- \u2705 Built using modern `pyproject.toml`\n- \u2705 Works with `pip install`\n- \u274c Platform-specific (Windows `.pyd`)\n\n---\n\n## \ud83d\udce6 Installation\n\n### From PyPI (after publishing)\n```bash\npip install mypackage",
+    "changelog": [
+        {
+            "version": "1.0.0",
+            "date": "2026-03-03",
+            "notes": "Initial releases"
+        }
+    ],
+    "dist_tags": {
+        "latest": "1.0.0"
+    },
+    "updated": "2026-03-03",
+    "updated_ts": 1772507896
+}
