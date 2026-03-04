@@ -1289,7 +1289,7 @@ input, textarea, select { font-family: inherit; }
   background: var(--bg-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  overflow: hidden;
+
 }
 
 .install-box-header {
@@ -1307,6 +1307,7 @@ input, textarea, select { font-family: inherit; }
   display: flex;
   border-bottom: 1px solid var(--border);
   background: var(--bg-1);
+  overflow-x: auto;
 }
 
 .install-tab {
@@ -1317,6 +1318,7 @@ input, textarea, select { font-family: inherit; }
   cursor: pointer;
   transition: all var(--trans);
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 .install-tab:hover { color: var(--text-1); }
 .install-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
@@ -1361,7 +1363,6 @@ input, textarea, select { font-family: inherit; }
   gap: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  overflow: hidden;
 }
 
 .info-row {
